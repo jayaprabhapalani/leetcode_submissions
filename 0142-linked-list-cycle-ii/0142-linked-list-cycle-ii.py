@@ -8,9 +8,10 @@ class Solution:
     def detectCycle(self, head: Optional[ListNode]) -> Optional[ListNode]:
         if head and not head.next:
             return None
-        #1. find the cycle first
+        
         s=head
         f=head
+        
         while f and f.next:
             s=s.next
             f=f.next.next
@@ -18,15 +19,10 @@ class Solution:
             if s==f:
                 break
         else:
-            return None # if no cycle return none
-        #then if there is an cycle then find the cycle start position by moving the slow ptr to head and moving the s and f ptr one step at a time until they match
+            return None
+        
         s=head
         while s!=f:
-            s=s.next
             f=f.next
+            s=s.next
         return s
-       
-
-
-
-        
